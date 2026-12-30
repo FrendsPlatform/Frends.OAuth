@@ -1,4 +1,4 @@
-﻿namespace Frends.OAuth.CreateJWTToken.Definitions;
+namespace Frends.OAuth.CreateJWTToken.Definitions;
 
 /// <summary>
 /// Class for a customer JWT header.
