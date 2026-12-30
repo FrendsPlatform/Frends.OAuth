@@ -83,14 +83,14 @@ public class UnitTests
     public async Task ParseTokenTest_Invalid_Audience_Throw()
     {
         input.Audience = "Foo";
-        await Assert.ThrowsExceptionAsync<SecurityTokenInvalidAudienceException>(async () => await OAuth.ParseToken(input, options, default));
+        await Assert.ThrowsExactlyAsync<SecurityTokenInvalidAudienceException>(async () => await OAuth.ParseToken(input, options, default));
     }
 
     [TestMethod]
     public async Task ParseTokenTest_Invalid_AuthHeaderOrToken_Throw()
     {
         input.AuthHeaderOrToken = "Foo";
-        await Assert.ThrowsExceptionAsync<SecurityTokenMalformedException>(async () => await OAuth.ParseToken(input, options, default));
+        await Assert.ThrowsExactlyAsync<SecurityTokenMalformedException>(async () => await OAuth.ParseToken(input, options, default));
     }
 
     [TestMethod]
@@ -160,7 +160,7 @@ public class UnitTests
         SetupExpiredToken(TimeSpan.FromSeconds(60));
         options.SkipLifetimeValidation = false;
         options.ClockSkewSeconds = 0;
-        await Assert.ThrowsExceptionAsync<SecurityTokenExpiredException>(async () => await OAuth.ParseToken(input, options, default));
+        await Assert.ThrowsExactlyAsync<SecurityTokenExpiredException>(async () => await OAuth.ParseToken(input, options, default));
     }
 
     [TestMethod]
@@ -179,7 +179,7 @@ public class UnitTests
         SetupExpiredToken(TimeSpan.FromSeconds(600));
         options.SkipLifetimeValidation = false;
         options.ClockSkewSeconds = 300;
-        await Assert.ThrowsExceptionAsync<SecurityTokenExpiredException>(async () => await OAuth.ParseToken(input, options, default));
+        await Assert.ThrowsExactlyAsync<SecurityTokenExpiredException>(async () => await OAuth.ParseToken(input, options, default));
     }
 
     [TestMethod]
