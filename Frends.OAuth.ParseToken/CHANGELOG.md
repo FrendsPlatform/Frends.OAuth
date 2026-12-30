@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.6.0] - 2026-12-30
+### Changed
+- Target .NET 8 and .NET 10, and update dependencies.
+
 ## [1.5.0] - 2026-11-12
 ### Changed
 - Task results now use `Result` with success and error details.

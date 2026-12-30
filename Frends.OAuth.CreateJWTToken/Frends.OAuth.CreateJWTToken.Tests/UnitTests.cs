@@ -43,7 +43,7 @@ public class UnitTests
     [TestMethod]
     public void CreateJwtTokenHonorsCancellation()
     {
-        Assert.ThrowsException<OperationCanceledException>(() =>
+        Assert.ThrowsExactly<OperationCanceledException>(() =>
             OAuth.CreateJWTToken(new Input(), new Options(), new CancellationToken(true)));
     }
 
@@ -186,7 +186,7 @@ public class UnitTests
         Assert.IsNotNull(result.Token);
 
         var parsedToken = ParseToken(result.Token, 0);
-        Assert.AreEqual("foobar", parsedToken["kid"]);
+        Assert.AreEqual("foobar", parsedToken["kid"]?.ToString());
     }
 
     [TestMethod]
@@ -207,7 +207,7 @@ public class UnitTests
 
         var result = OAuth.CreateJWTToken(input, new Options(), CancellationToken.None);
         var parsedToken = ParseToken(result.Token, 0);
-        Assert.AreEqual("ES256", parsedToken["alg"]);
+        Assert.AreEqual("ES256", parsedToken["alg"]?.ToString());
         Assert.IsNotNull(result.Token);
 
         // JWT tokens always have 2 dot separators between parts.
@@ -232,7 +232,7 @@ public class UnitTests
 
         var result = OAuth.CreateJWTToken(input, new Options(), CancellationToken.None);
         var parsedToken = ParseToken(result.Token, 0);
-        Assert.AreEqual("ES384", parsedToken["alg"]);
+        Assert.AreEqual("ES384", parsedToken["alg"]?.ToString());
         Assert.IsNotNull(result.Token);
 
         // JWT tokens always have 2 dot separators between parts.
@@ -257,7 +257,7 @@ public class UnitTests
 
         var result = OAuth.CreateJWTToken(input, new Options(), CancellationToken.None);
         var parsedToken = ParseToken(result.Token, 0);
-        Assert.AreEqual("ES512", parsedToken["alg"]);
+        Assert.AreEqual("ES512", parsedToken["alg"]?.ToString());
         Assert.IsNotNull(result.Token);
 
         // JWT tokens always have 2 dot separators between parts.

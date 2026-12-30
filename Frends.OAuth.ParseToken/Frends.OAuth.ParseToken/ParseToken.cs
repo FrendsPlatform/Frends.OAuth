@@ -13,7 +13,10 @@ using Frends.OAuth.ParseToken.Helpers;
 using Microsoft.IdentityModel.Protocols;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.IdentityModel.Tokens;
-using ThirdParty.BouncyCastle.OpenSsl;
+using Org.BouncyCastle.Crypto;
+using Org.BouncyCastle.Crypto.Parameters;
+using Org.BouncyCastle.OpenSsl;
+using Org.BouncyCastle.Security;
 
 namespace Frends.OAuth.ParseToken;
 
@@ -44,8 +47,14 @@ public static class OAuth
             if (options.DecryptToken)
             {
                 var decReader = new PemReader(new StringReader(options.DecryptionKey));
-                var encRsaParameters = decReader.ReadPrivatekey();
-                decryptionKeys.Add(new RsaSecurityKey(encRsaParameters));
+                var pemObject = decReader.ReadObject();
+                var privateKey = pemObject is AsymmetricCipherKeyPair keyPair
+                    ? keyPair.Private
+                    : pemObject as RsaPrivateCrtKeyParameters;
+                if (privateKey is not RsaPrivateCrtKeyParameters rsaPrivateKey)
+                    throw new InvalidOperationException("The decryption key must be an RSA private key.");
+
+                decryptionKeys.Add(new RsaSecurityKey(DotNetUtilities.ToRSAParameters(rsaPrivateKey)));
             }
 
             var validationParameters = new TokenValidationParameters
